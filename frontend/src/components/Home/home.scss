@@ -1,0 +1,503 @@
+$ink: #181818;
+$panel: #292929;
+$line: rgba(255, 255, 255, 0.08);
+
+.lumora-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  overflow: hidden;
+  padding: 12px;
+  color: white;
+  background:
+    linear-gradient(rgba(15, 15, 15, 0.55), rgba(15, 15, 15, 0.55)),
+    url("/smart-home-triptych.png") center / cover;
+}
+
+.lumora-shell {
+  position: relative;
+  display: grid;
+  width: min(100%, 1440px);
+  min-height: calc(100vh - 24px);
+  grid-template-rows: 76px minmax(390px, 1fr) 235px;
+  gap: 14px;
+  overflow: hidden;
+  border: 3px solid #3a3a3a;
+  border-radius: 28px;
+  padding: 18px;
+  background: rgba(9, 9, 9, 0.9);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.lumora-header {
+  display: grid;
+  grid-template-columns: 190px 1fr 220px 54px;
+  align-items: center;
+  gap: 12px;
+  border-radius: 20px;
+  padding: 8px 14px;
+  background: #1c1c1c;
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(30px, 4vw, 58px);
+    border: 1px solid #3d3d3d;
+    border-radius: 11px;
+    padding: 0 30px;
+    background: #101010;
+
+    a {
+      padding: 16px 0;
+      color: #bcbcbc;
+      font-size: 17px;
+      text-decoration: none;
+      white-space: nowrap;
+
+      &:hover,
+      &.active {
+        color: white;
+      }
+    }
+  }
+}
+
+.lumora-logo {
+  color: white;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+
+  span {
+    margin-right: 5px;
+  }
+}
+
+.lumora-search {
+  display: flex;
+  height: 45px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 22px;
+  padding: 0 17px;
+  color: #c8c8c8;
+  background: #3a3a3a;
+
+  input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    color: white;
+    background: transparent;
+    font-size: 12px;
+  }
+}
+
+.lumora-profile {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 3px solid #c2b29c;
+  border-radius: 50%;
+  background: #e2c7a8;
+  cursor: pointer;
+
+  span {
+    width: 25px;
+    height: 30px;
+    border-radius: 45% 45% 40% 40%;
+    background:
+      radial-gradient(circle at 35% 38%, #222 0 5%, transparent 6%),
+      radial-gradient(circle at 66% 38%, #222 0 5%, transparent 6%),
+      linear-gradient(#5b3526 0 28%, #c48765 29% 66%, #3c2018 67%);
+  }
+}
+
+.room-tabs {
+  position: absolute;
+  top: 94px;
+  right: 20px;
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+
+  button {
+    min-width: 115px;
+    border: 0;
+    border-radius: 22px;
+    padding: 14px 20px;
+    color: #bcbcbc;
+    background: #282828;
+    cursor: pointer;
+
+    &.active {
+      color: white;
+      background: #353535;
+    }
+  }
+}
+
+.smart-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.hero-room {
+  position: absolute;
+  inset: 0;
+  background-image: url("/smart-home-triptych.png");
+  background-repeat: no-repeat;
+  background-size: 300% 100%;
+  transition: background-position 350ms ease, filter 350ms ease;
+}
+
+.room-1 { background-position: left; }
+.room-2 { background-position: center; }
+.room-3 { background-position: right; }
+
+.smart-hero::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.5), transparent 58%);
+}
+
+.smart-hero-copy {
+  position: absolute;
+  top: 92px;
+  left: 45px;
+  z-index: 2;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(38px, 4.2vw, 68px);
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+  }
+
+  button {
+    border: 0;
+    border-radius: 9px;
+    margin-top: 28px;
+    padding: 14px 20px;
+    background: white;
+    cursor: pointer;
+
+    span {
+      margin-left: 16px;
+    }
+  }
+}
+
+.camera-card {
+  position: absolute;
+  right: 30px;
+  bottom: 24px;
+  z-index: 3;
+  display: flex;
+  width: 270px;
+  align-items: center;
+  gap: 13px;
+  border-radius: 15px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  color: #555;
+
+  > div {
+    display: grid;
+    gap: 3px;
+  }
+
+  strong {
+    font-size: 11px;
+  }
+
+  small {
+    font-size: 9px;
+  }
+}
+
+.camera-preview {
+  display: block;
+  width: 90px;
+  height: 65px;
+  border-radius: 10px;
+  background: url("/smart-home-triptych.png") right / 300% 100%;
+}
+
+.hero-next {
+  position: absolute;
+  right: 0;
+  bottom: 22px;
+  z-index: 4;
+  width: 43px;
+  height: 72px;
+  border: 0;
+  border-radius: 15px 0 0 15px;
+  background: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.dashboard-row {
+  display: grid;
+  grid-template-columns: 1.5fr 0.75fr 0.75fr;
+  gap: 14px;
+}
+
+.lock-card,
+.security-card,
+.lighting-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: $panel;
+}
+
+.lock-card {
+  display: grid;
+  grid-template-columns: 45% 55%;
+}
+
+.lock-art {
+  background: url("/smart-home-triptych.png") center / 300% 100%;
+}
+
+.lock-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px;
+
+  p {
+    margin: 0;
+    color: #cfcfcf;
+    font-size: 21px;
+    line-height: 1.15;
+  }
+
+  strong {
+    color: white;
+  }
+
+  div {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 25px;
+  }
+
+  button {
+    display: grid;
+    width: 29px;
+    height: 29px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    color: #aaa;
+    background: #181818;
+    cursor: pointer;
+
+    &.active {
+      color: white;
+      box-shadow: 0 0 0 2px #777;
+    }
+  }
+}
+
+.security-card {
+  display: grid;
+  grid-template-rows: 44% 56%;
+}
+
+.security-copy {
+  position: relative;
+  padding: 18px;
+
+  strong {
+    font-size: 24px;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 5px 0;
+    font-size: 9px;
+  }
+
+  button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 37px;
+    height: 37px;
+    border: 1px solid #aaa;
+    border-radius: 50%;
+    color: white;
+    background: transparent;
+    cursor: pointer;
+  }
+}
+
+.security-art {
+  border-radius: 20px 20px 0 0;
+  background: url("/smart-home-triptych.png") center / 300% 100%;
+}
+
+.bedroom-art {
+  position: absolute;
+  inset: 0;
+  background: url("/smart-home-triptych.png") right / 300% 100%;
+  transition: filter 250ms ease;
+}
+
+.light-point {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 18px white;
+  cursor: pointer;
+}
+
+.point-one { top: 37px; right: 45px; }
+.point-two { top: 84px; left: 25px; }
+.point-three { bottom: 32px; left: 35px; }
+
+.view-room {
+  position: absolute;
+  right: 13px;
+  bottom: 12px;
+  z-index: 2;
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 26px;
+  background: white;
+  cursor: pointer;
+}
+
+.lumora-page:not(.lights-on) {
+  .bedroom-art {
+    filter: brightness(0.35);
+  }
+
+  .light-point {
+    box-shadow: none;
+    opacity: 0.6;
+  }
+}
+
+@media (max-width: 950px) {
+  .lumora-page {
+    overflow: auto;
+  }
+
+  .lumora-shell {
+    min-height: auto;
+    grid-template-rows: auto 500px auto;
+  }
+
+  .lumora-header {
+    grid-template-columns: 1fr auto;
+
+    nav {
+      grid-column: 1 / -1;
+      order: 3;
+      justify-content: flex-start;
+      overflow-x: auto;
+    }
+  }
+
+  .lumora-search {
+    display: none;
+  }
+
+  .room-tabs {
+    top: 153px;
+  }
+
+  .dashboard-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lock-card {
+    min-height: 230px;
+    grid-column: 1 / -1;
+  }
+
+  .security-card,
+  .lighting-card {
+    min-height: 230px;
+  }
+}
+
+@media (max-width: 620px) {
+  .lumora-page {
+    display: block;
+    padding: 0;
+  }
+
+  .lumora-shell {
+    border-radius: 0;
+    padding: 10px;
+  }
+
+  .lumora-header nav {
+    gap: 28px;
+    padding: 0 18px;
+
+    a {
+      padding: 13px 0;
+      font-size: 15px;
+    }
+  }
+
+  .room-tabs {
+    position: static;
+    grid-row: 2;
+    overflow-x: auto;
+    margin: 0 0 -60px auto;
+    transform: translateY(8px);
+  }
+
+  .room-tabs button {
+    min-width: 90px;
+  }
+
+  .smart-hero-copy {
+    top: 100px;
+    left: 24px;
+  }
+
+  .smart-hero-copy h1 {
+    font-size: 37px;
+  }
+
+  .camera-card {
+    display: none;
+  }
+
+  .dashboard-row {
+    grid-template-columns: 1fr;
+  }
+
+  .lock-card {
+    grid-column: auto;
+  }
+
+  .security-card,
+  .lighting-card {
+    min-height: 250px;
+  }
+}

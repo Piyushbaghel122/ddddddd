@@ -1,0 +1,226 @@
+.payment-page {
+  min-height: 100vh;
+  padding: 48px clamp(20px, 6vw, 88px) 80px;
+  color: #f7f4eb;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(198, 116, 54, 0.18), transparent 28%),
+    #111210;
+}
+
+.payment-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  max-width: 1240px;
+  margin: 0 auto 34px;
+}
+
+.payment-header h1 {
+  max-width: 760px;
+  margin: 8px 0 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(44px, 7vw, 82px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.96;
+}
+
+.payment-header p,
+.empty-copy {
+  max-width: 680px;
+  color: #92958f;
+  line-height: 1.7;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 36px;
+  color: #d47a42;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.payment-kicker {
+  color: #d47a42;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.payment-user-card {
+  display: flex;
+  min-width: 250px;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #30312e;
+  border-radius: 20px;
+  padding: 16px;
+  background: rgba(28, 29, 27, 0.85);
+}
+
+.payment-user-card > span {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  color: #16120f;
+  background: #d47a42;
+  font-weight: 900;
+}
+
+.payment-user-card div {
+  display: grid;
+  gap: 4px;
+}
+
+.payment-user-card small {
+  color: #858781;
+}
+
+.payment-content {
+  display: grid;
+  max-width: 1240px;
+  gap: 22px;
+  margin: 0 auto;
+}
+
+.payment-panel {
+  border: 1px solid #30312e;
+  border-radius: 24px;
+  padding: clamp(22px, 4vw, 36px);
+  background: rgba(24, 25, 23, 0.94);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.2);
+}
+
+.subscription-card,
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.payment-panel h2 {
+  margin: 6px 0 8px;
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+.payment-panel p {
+  margin: 0;
+  color: #8e918a;
+}
+
+.section-heading {
+  margin-bottom: 24px;
+}
+
+.section-heading > span {
+  color: #a4a69f;
+  font-size: 13px;
+}
+
+.status-pill {
+  border: 1px solid #5c3b27;
+  border-radius: 999px;
+  padding: 8px 12px;
+  color: #e58a4d;
+  background: #251b16;
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.course-history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.history-course-card {
+  overflow: hidden;
+  border: 1px solid #333430;
+  border-radius: 18px;
+  background: #141513;
+}
+
+.history-course-image {
+  display: grid;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  color: #17120f;
+  background: linear-gradient(135deg, #d47a42, #e3b06f);
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.history-course-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.history-course-copy {
+  padding: 18px;
+}
+
+.history-course-copy span,
+.history-course-copy p,
+.billing-row span {
+  color: #888b84;
+  font-size: 12px;
+}
+
+.history-course-copy h3 {
+  margin: 8px 0 12px;
+}
+
+.billing-list {
+  display: grid;
+  gap: 10px;
+}
+
+.billing-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 24px;
+  border-top: 1px solid #30312e;
+  padding: 16px 0 6px;
+}
+
+.billing-row div {
+  display: grid;
+  gap: 5px;
+}
+
+.payment-message {
+  max-width: 1240px;
+  margin: 0 auto;
+  color: #a5a79f;
+}
+
+.payment-message.error {
+  color: #f09979;
+}
+
+@media (max-width: 760px) {
+  .payment-header,
+  .subscription-card,
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .payment-user-card {
+    width: 100%;
+  }
+
+  .billing-row {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+}

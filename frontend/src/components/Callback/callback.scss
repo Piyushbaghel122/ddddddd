@@ -1,0 +1,155 @@
+$orange: #e9632e;
+
+.callback-page {
+  min-height: 100vh;
+  color: white;
+  background:
+    radial-gradient(circle at 50% 15%, rgba(83, 28, 10, 0.3), transparent 30%),
+    #000;
+}
+
+.callback-header {
+  display: flex;
+  min-height: 90px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #353535;
+  padding: 18px 5%;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+  }
+}
+
+.callback-logo {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 10px;
+  color: #111;
+  background: white;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.callback-back {
+  border: 1px solid #454545;
+  border-radius: 8px;
+  padding: 10px 16px;
+}
+
+.callback-page-content {
+  display: grid;
+  min-height: calc(100vh - 90px);
+  place-items: center;
+  padding: 48px 20px;
+}
+
+.callback-page-form {
+  display: grid;
+  width: min(100%, 560px);
+  gap: 24px;
+  border: 1px solid #3d3d3d;
+  border-radius: 15px;
+  padding: 40px 30px 32px;
+  background: rgba(2, 2, 2, 0.92);
+
+  h1 {
+    margin: 0;
+    text-align: center;
+    font-size: 36px;
+  }
+
+  > p {
+    max-width: 340px;
+    margin: -12px auto 2px;
+    color: #929292;
+    text-align: center;
+  }
+
+  label {
+    display: grid;
+    gap: 10px;
+    color: #929292;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    border: 1px solid #444;
+    border-radius: 6px;
+    outline: none;
+    padding: 15px 16px;
+    color: #ddd;
+    background: #050505;
+    resize: vertical;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: $orange;
+  }
+
+  > button {
+    border: 0;
+    border-radius: 13px;
+    padding: 16px;
+    color: white;
+    background: linear-gradient(100deg, #ef6a31, #ae3e18);
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+}
+
+.callback-phone-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #050505;
+
+  b {
+    padding-left: 16px;
+    color: #ddd;
+    white-space: nowrap;
+  }
+
+  input {
+    border: 0;
+  }
+}
+
+.callback-success {
+  border-radius: 8px;
+  padding: 12px;
+  color: #a7efa7;
+  background: #102510;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .callback-header strong {
+    display: none;
+  }
+
+  .callback-page-content {
+    align-items: start;
+    padding: 28px 14px;
+  }
+
+  .callback-page-form {
+    padding: 32px 20px;
+  }
+
+  .callback-page-form h1 {
+    font-size: 32px;
+  }
+}
